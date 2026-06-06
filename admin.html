@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Rekap RSVP &amp; Ucapan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f1e9; --bg2:#efe5d8; --card:#fffdfa; --brown:#8a6a4f;
+    --brown-d:#6b4f37; --ink:#4a3c30; --soft:#9b8975; --line:#e4d8c7; --accent:#a67c52;
+    --green:#5d7344; --green-bg:#e3ecd9; --red:#a8674a; --red-bg:#f0e0d8; --amber:#9a7b3f; --amber-bg:#f0e8d4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;line-height:1.6;padding:30px 16px}
+  h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--brown-d)}
+  .wrap{max-width:920px;margin:0 auto}
+  .head{text-align:center;margin-bottom:26px}
+  .head h1{font-size:2.4rem}
+  .head p{color:var(--soft);font-size:.92rem}
+
+  .setup{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:22px}
+  .setup label{display:block;font-size:.8rem;color:var(--soft);margin:10px 0 5px}
+  .setup input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-family:'Jost';font-size:.9rem;color:var(--ink)}
+  .setup input:focus{outline:none;border-color:var(--accent)}
+  .setup .note{font-size:.8rem;color:var(--soft);margin-top:10px}
+  .btn{background:var(--brown);color:#fff;border:none;padding:12px 26px;border-radius:30px;font-family:'Jost';font-size:.9rem;cursor:pointer;transition:background .3s;margin-top:12px}
+  .btn:hover{background:var(--brown-d)}
+  .btn.ghost{background:var(--bg2);color:var(--brown-d);border:1px solid var(--line)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+  .stat b{font-family:'Cormorant Garamond',serif;font-size:2.4rem;display:block;line-height:1;color:var(--brown-d)}
+  .stat.hadir b{color:var(--green)} .stat.tidak b{color:var(--red)} .stat.ragu b{color:var(--amber)}
+  .stat small{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:20px}
+  .panel-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .panel-head h2{font-size:1.4rem}
+  .panel-head .tools{margin-left:auto;display:flex;gap:8px}
+  .panel-head .btn{margin:0;padding:8px 16px;font-size:.8rem}
+  .search{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-family:'Jost';font-size:.9rem;color:var(--ink);margin-bottom:14px}
+  .search:focus{outline:none;border-color:var(--accent)}
+
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);font-weight:500}
+  td.nm{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--brown-d);white-space:nowrap}
+  .badge{font-size:.7rem;padding:3px 11px;border-radius:20px;white-space:nowrap}
+  .badge.hadir{background:var(--green-bg);color:var(--green)}
+  .badge.tidak{background:var(--red-bg);color:var(--red)}
+  .badge.ragu{background:var(--amber-bg);color:var(--amber)}
+  .time{color:var(--soft);font-size:.78rem;white-space:nowrap}
+  .empty{text-align:center;color:var(--soft);padding:40px 0}
+  .wrap-table{overflow-x:auto}
+  .err{background:var(--red-bg);color:var(--red);padding:12px 16px;border-radius:10px;font-size:.85rem;margin-top:12px}
+  .loading{text-align:center;color:var(--soft);padding:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Dashboard Admin</h1>
+    <p>Rekap kehadiran &amp; ucapan tamu — khusus pemilik undangan.</p>
+  </div>
+
+  <div class="setup" id="setup">
+    <p style="font-size:.9rem;color:var(--ink)">Masukkan kredensial Supabase (sama seperti di <code>config.js</code>). Tersimpan di browser ini saja.</p>
+    <label>Project URL</label>
+    <input type="text" id="sbUrl" placeholder="https://xxxx.supabase.co">
+    <label>anon key</label>
+    <input type="text" id="sbKey" placeholder="eyJ...">
+    <button class="btn" id="connect">Hubungkan &amp; Muat Data</button>
+    <div id="setupErr"></div>
+    <p class="note">Tip: kamu juga bisa membuka admin lewat <code>config.js</code> otomatis jika ditaruh dalam folder yang sama (lihat catatan di bawah).</p>
+  </div>
+
+  <div id="dash" style="display:none">
+    <div class="stats">
+      <div class="stat"><b id="s-total">0</b><small>Total Respons</small></div>
+      <div class="stat hadir"><b id="s-hadir">0</b><small>Hadir</small></div>
+      <div class="stat ragu"><b id="s-ragu">0</b><small>Mungkin</small></div>
+      <div class="stat tidak"><b id="s-tidak">0</b><small>Tidak Hadir</small></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Daftar Tamu &amp; Ucapan</h2>
+        <div class="tools">
+          <button class="btn ghost" id="refresh">↻ Muat Ulang</button>
+          <button class="btn ghost" id="csv">⬇ CSV</button>
+        </div>
+      </div>
+      <input class="search" id="search" placeholder="Cari nama atau isi ucapan...">
+      <div class="wrap-table">
+        <table>
+          <thead><tr><th>Nama</th><th>Kehadiran</th><th>Ucapan</th><th>Waktu</th></tr></thead>
+          <tbody id="tbody"><tr><td colspan="4"><div class="empty">Belum ada data.</div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+let sb=null, DATA=[];
+
+// coba auto-isi dari config.js bila tersedia di folder sama
+const tryConfig = document.createElement("script");
+tryConfig.src = "config.js";
+tryConfig.onload = ()=>{
+  const c = window.WEDDING_CONFIG && window.WEDDING_CONFIG.supabase;
+  if(c && c.url && c.anonKey){
+    document.getElementById("sbUrl").value=c.url;
+    document.getElementById("sbKey").value=c.anonKey;
+  }
+};
+document.head.appendChild(tryConfig);
+
+// ingat kredensial terakhir
+try{
+  const saved=JSON.parse(localStorage.getItem("wadmin")||"{}");
+  if(saved.url) document.getElementById("sbUrl").value=saved.url;
+  if(saved.key) document.getElementById("sbKey").value=saved.key;
+}catch(e){}
+
+document.getElementById("connect").addEventListener("click",connect);
+document.getElementById("refresh").addEventListener("click",load);
+document.getElementById("csv").addEventListener("click",exportCsv);
+document.getElementById("search").addEventListener("input",render);
+
+async function connect(){
+  const url=document.getElementById("sbUrl").value.trim();
+  const key=document.getElementById("sbKey").value.trim();
+  const err=document.getElementById("setupErr");
+  err.innerHTML="";
+  if(!url||!key){ err.innerHTML='<div class="err">Isi URL dan anon key dulu.</div>'; return; }
+  try{
+    sb=supabase.createClient(url,key);
+    localStorage.setItem("wadmin",JSON.stringify({url,key}));
+    await load();
+    document.getElementById("setup").style.display="none";
+    document.getElementById("dash").style.display="block";
+  }catch(e){ err.innerHTML='<div class="err">Gagal terhubung: '+e.message+'</div>'; }
+}
+
+async function load(){
+  if(!sb) return;
+  const tb=document.getElementById("tbody");
+  tb.innerHTML='<tr><td colspan="4"><div class="loading">Memuat...</div></td></tr>';
+  const { data, error } = await sb.from("wishes").select("*").order("created_at",{ascending:false});
+  if(error){ tb.innerHTML='<tr><td colspan="4"><div class="err">'+error.message+'</div></td></tr>'; return; }
+  DATA=data||[]; updateStats(); render();
+}
+
+function updateStats(){
+  const c={hadir:0,ragu:0,tidak:0};
+  DATA.forEach(d=>{c[d.attend]=(c[d.attend]||0)+1;});
+  document.getElementById("s-total").textContent=DATA.length;
+  document.getElementById("s-hadir").textContent=c.hadir;
+  document.getElementById("s-ragu").textContent=c.ragu;
+  document.getElementById("s-tidak").textContent=c.tidak;
+}
+
+function fmtTime(ts){
+  const d=new Date(ts);
+  return d.toLocaleDateString("id-ID",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+}
+function lbl(a){return a==="hadir"?"Hadir":a==="tidak"?"Tidak Hadir":"Mungkin";}
+function escapeHtml(s){return (s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function render(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const rows=DATA.filter(d=>!q||d.name.toLowerCase().includes(q)||(d.message||"").toLowerCase().includes(q));
+  const tb=document.getElementById("tbody");
+  if(!rows.length){ tb.innerHTML='<tr><td colspan="4"><div class="empty">Tidak ada data.</div></td></tr>'; return; }
+  tb.innerHTML=rows.map(d=>`
+    <tr>
+      <td class="nm">${escapeHtml(d.name)}</td>
+      <td><span class="badge ${d.attend}">${lbl(d.attend)}</span></td>
+      <td>${escapeHtml(d.message)}</td>
+      <td class="time">${fmtTime(d.created_at)}</td>
+    </tr>`).join("");
+}
+
+function exportCsv(){
+  if(!DATA.length) return;
+  const csv="Nama,Kehadiran,Ucapan,Waktu\n"+DATA.map(d=>
+    `"${(d.name||'').replace(/"/g,'""')}","${lbl(d.attend)}","${(d.message||'').replace(/"/g,'""')}","${fmtTime(d.created_at)}"`
+  ).join("\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="rekap-rsvp.csv"; a.click();
+}
+
+// auto-connect kalau kredensial sudah tersimpan
+window.addEventListener("load",()=>{
+  setTimeout(()=>{
+    const url=document.getElementById("sbUrl").value.trim();
+    const key=document.getElementById("sbKey").value.trim();
+    if(url&&key) connect();
+  },300);
+});
+</script>
+</body>
+</html>

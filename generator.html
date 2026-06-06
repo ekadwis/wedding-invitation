@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator Link Undangan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f1e9; --bg2:#efe5d8; --card:#fffdfa; --brown:#8a6a4f;
+    --brown-d:#6b4f37; --ink:#4a3c30; --soft:#9b8975; --line:#e4d8c7; --accent:#a67c52;
+    --green:#5d7344; --green-bg:#e3ecd9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;line-height:1.6;padding:30px 16px}
+  h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--brown-d)}
+  .wrap{max-width:840px;margin:0 auto}
+  .head{text-align:center;margin-bottom:30px}
+  .head h1{font-size:2.4rem}
+  .head p{color:var(--soft);font-size:.95rem}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:22px;
+    box-shadow:0 10px 30px -20px rgba(107,79,55,.4)}
+  .panel h2{font-size:1.4rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .panel .step{background:var(--brown);color:#fff;width:26px;height:26px;border-radius:50%;
+    display:inline-grid;place-items:center;font-family:'Jost';font-size:.85rem;flex:none}
+  .panel .hint{color:var(--soft);font-size:.85rem;margin-bottom:14px}
+  label{display:block;font-size:.82rem;letter-spacing:.04em;color:var(--soft);margin:12px 0 6px}
+  input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;
+    padding:12px 15px;font-family:'Jost';font-size:.95rem;color:var(--ink)}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  textarea{resize:vertical;min-height:160px;line-height:1.8}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  .row>div{flex:1;min-width:200px}
+  .btn{background:var(--brown);color:#fff;border:none;padding:13px 26px;border-radius:30px;
+    font-family:'Jost';font-size:.92rem;letter-spacing:.04em;cursor:pointer;transition:background .3s;white-space:nowrap}
+  .btn:hover{background:var(--brown-d)}
+  .btn.ghost{background:var(--bg2);color:var(--brown-d);border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--line)}
+  .btn.sm{padding:8px 16px;font-size:.8rem;border-radius:20px}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+  .count{margin-left:auto;color:var(--soft);font-size:.88rem}
+  .count b{color:var(--brown-d);font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-weight:500;color:var(--soft);font-size:.78rem;letter-spacing:.05em;text-transform:uppercase}
+  td.name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--brown-d);white-space:nowrap}
+  td.link{color:var(--accent);font-size:.8rem;word-break:break-all;max-width:280px}
+  .acts{display:flex;gap:6px;justify-content:flex-end}
+  .icon-btn{background:var(--bg2);border:1px solid var(--line);color:var(--brown-d);
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:all .25s}
+  .icon-btn:hover{background:var(--brown);color:#fff;border-color:var(--brown)}
+  .icon-btn.wa:hover{background:#25d366;border-color:#25d366}
+  .icon-btn svg{width:15px;height:15px}
+  .icon-btn.copied{background:var(--green-bg);color:var(--green);border-color:var(--green)}
+  .empty{text-align:center;color:var(--soft);padding:40px 0}
+  .wrap-table{overflow-x:auto}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--brown-d);color:#fff;padding:12px 24px;border-radius:30px;font-size:.88rem;
+    opacity:0;transition:all .3s;pointer-events:none;z-index:100}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  details{margin-top:10px}
+  summary{cursor:pointer;color:var(--accent);font-size:.85rem}
+  .wa-preview{background:var(--bg2);border-radius:12px;padding:14px;margin-top:10px;font-size:.85rem;white-space:pre-wrap;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Generator Link Undangan</h1>
+    <p>Tool internal — buat ratusan link personal sekaligus dari daftar nama tamu.</p>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="panel">
+    <h2><span class="step">1</span> Alamat Undangan</h2>
+    <p class="hint">URL undangan yang sudah dipublish (Vercel/Netlify/GitHub Pages).</p>
+    <input type="text" id="baseUrl" placeholder="https://undanganku.vercel.app/" value="https://undanganku.vercel.app/">
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="panel">
+    <h2><span class="step">2</span> Daftar Nama Tamu</h2>
+    <p class="hint">Satu nama per baris. Bisa paste langsung dari kolom spreadsheet (Excel/Google Sheets).</p>
+    <textarea id="names" placeholder="Budi Santoso&#10;Ibu Siti Aminah&#10;Keluarga Bapak Hartono&#10;Andi & Pasangan"></textarea>
+    <div class="row" style="margin-top:14px">
+      <div>
+        <label>Template pesan WhatsApp (opsional)</label>
+        <input type="text" id="waTpl" value="Yth. {nama}, kami mengundang Anda di pernikahan kami. Buka undangan: {link}">
+      </div>
+      <button class="btn" id="genBtn">Buat Link</button>
+    </div>
+    <details>
+      <summary>Lihat contoh pesan WA</summary>
+      <div class="wa-preview" id="waPreview">—</div>
+    </details>
+  </div>
+
+  <!-- RESULT -->
+  <div class="panel">
+    <div class="toolbar">
+      <button class="btn ghost sm" id="copyAll">📋 Salin Semua Link</button>
+      <button class="btn ghost sm" id="exportCsv">⬇ Export CSV</button>
+      <span class="count"><b id="cnt">0</b> tamu</span>
+    </div>
+    <div class="wrap-table">
+      <table id="table">
+        <thead><tr><th>Nama</th><th>Link</th><th style="text-align:right">Aksi</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="3"><div class="empty">Belum ada link. Isi daftar nama lalu klik “Buat Link”.</div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let ROWS = [];
+
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),1800);
+}
+
+function buildLink(base, name){
+  let b = base.trim();
+  if(!/^https?:\/\//i.test(b)) b = "https://"+b;          // tambah https kalau lupa
+  b = b.replace(/[?#].*$/,"");                            // buang query lama
+  const sep = b.includes("?") ? "&" : "?";
+  return b + sep + "to=" + encodeURIComponent(name).replace(/%20/g,"+");
+}
+
+function waLink(name, link){
+  const tpl = document.getElementById("waTpl").value || "{link}";
+  const msg = tpl.replace(/{nama}/g,name).replace(/{link}/g,link);
+  return "https://wa.me/?text=" + encodeURIComponent(msg);
+}
+
+function generate(){
+  const base = document.getElementById("baseUrl").value;
+  const raw = document.getElementById("names").value;
+  const names = raw.split("\n").map(s=>s.trim()).filter(Boolean);
+  // hilangkan duplikat
+  const seen=new Set();
+  ROWS = names.filter(n=>{const k=n.toLowerCase();if(seen.has(k))return false;seen.add(k);return true;})
+    .map(name=>({name, link:buildLink(base,name)}));
+  render();
+  if(ROWS.length) toast(`${ROWS.length} link berhasil dibuat`);
+}
+
+function svgCopy(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>';}
+function svgCheck(){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>';}
+function svgWa(){return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.5A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.8.9.9-2.8-.2-.3A8 8 0 1112 20z"/></svg>';}
+
+function render(){
+  const tb=document.getElementById("tbody");
+  document.getElementById("cnt").textContent=ROWS.length;
+  if(!ROWS.length){ tb.innerHTML=`<tr><td colspan="3"><div class="empty">Belum ada link. Isi daftar nama lalu klik “Buat Link”.</div></td></tr>`; return; }
+  tb.innerHTML = ROWS.map((r,i)=>`
+    <tr>
+      <td class="name">${escapeHtml(r.name)}</td>
+      <td class="link">${escapeHtml(r.link)}</td>
+      <td><div class="acts">
+        <button class="icon-btn" title="Salin link" data-copy="${i}">${svgCopy()}</button>
+        <a class="icon-btn wa" title="Kirim via WhatsApp" href="${waLink(r.name,r.link)}" target="_blank" rel="noopener">${svgWa()}</a>
+      </div></td>
+    </tr>`).join("");
+}
+function escapeHtml(s){return (s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+// copy per baris (event delegation)
+document.getElementById("tbody").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-copy]"); if(!btn) return;
+  const r=ROWS[+btn.dataset.copy];
+  navigator.clipboard.writeText(r.link).then(()=>{
+    btn.classList.add("copied"); btn.innerHTML=svgCheck();
+    setTimeout(()=>{btn.classList.remove("copied");btn.innerHTML=svgCopy();},1400);
+  });
+});
+
+document.getElementById("genBtn").addEventListener("click",generate);
+
+document.getElementById("copyAll").addEventListener("click",()=>{
+  if(!ROWS.length){toast("Belum ada link");return;}
+  const text=ROWS.map(r=>`${r.name}\t${r.link}`).join("\n");
+  navigator.clipboard.writeText(text).then(()=>toast("Semua link tersalin (nama + link)"));
+});
+
+document.getElementById("exportCsv").addEventListener("click",()=>{
+  if(!ROWS.length){toast("Belum ada link");return;}
+  const csv="Nama,Link\n"+ROWS.map(r=>`"${r.name.replace(/"/g,'""')}","${r.link}"`).join("\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="link-undangan.csv"; a.click();
+  toast("CSV diunduh");
+});
+
+// live preview pesan WA
+function updatePreview(){
+  const tpl=document.getElementById("waTpl").value||"{link}";
+  const base=document.getElementById("baseUrl").value;
+  const sample=tpl.replace(/{nama}/g,"Budi Santoso").replace(/{link}/g,buildLink(base,"Budi Santoso"));
+  document.getElementById("waPreview").textContent=sample;
+}
+document.getElementById("waTpl").addEventListener("input",updatePreview);
+document.getElementById("baseUrl").addEventListener("input",updatePreview);
+updatePreview();
+</script>
+</body>
+</html>

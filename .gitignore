@@ -1,0 +1,12 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Catatan: generator.html & admin.html adalah tool operator.
+# Jika TIDAK ingin ikut ter-deploy publik, pindahkan ke folder /tools
+# atau hapus dari hosting setelah dipakai. (Tidak di-ignore default
+# agar tetap masuk repo sebagai arsip.)

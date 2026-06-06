@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinda &amp; Raka — Undangan Pernikahan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f1e9; --bg2:#efe5d8; --card:#fffdfa;
+    --brown:#8a6a4f; --brown-d:#6b4f37; --brown-l:#b8946f;
+    --ink:#4a3c30; --soft:#9b8975; --line:#e4d8c7; --accent:#a67c52;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);
+    font-family:'Jost',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+  body.locked{overflow:hidden;height:100vh}
+  ::selection{background:var(--brown);color:#fff}
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.15}
+  .script{font-family:'Tangerine',cursive;line-height:1}
+  .wrap{max-width:640px;margin:0 auto;padding:0 26px}
+  img{display:block;max-width:100%}
+
+  /* subtle leaf/paper texture */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* ============ COVER / AMPLOP ============ */
+  #cover{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+    text-align:center;background:
+      linear-gradient(rgba(74,60,48,.45),rgba(74,60,48,.55)),
+      url('https://images.unsplash.com/photo-1525772764200-be829a350797?w=1000&q=80') center/cover;
+    color:#fff;transition:opacity 1s,visibility 1s}
+  #cover.hide{opacity:0;visibility:hidden}
+  .cover-inner{padding:30px;animation:fadeUp 1.2s .2s both}
+  .cover-inner .pre{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;opacity:.85;margin-bottom:18px}
+  .cover-inner .names{font-family:'Tangerine',cursive;font-size:clamp(4rem,16vw,7rem);margin-bottom:10px}
+  .cover-inner .date-c{letter-spacing:.2em;font-size:.85rem;opacity:.9;margin-bottom:40px}
+  .guest-box{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
+    backdrop-filter:blur(8px);border-radius:16px;padding:18px 26px;margin:0 auto 30px;max-width:380px}
+  .guest-box small{letter-spacing:.18em;text-transform:uppercase;font-size:.66rem;opacity:.8;display:block;margin-bottom:6px}
+  .guest-box .gname{font-family:'Cormorant Garamond',serif;font-size:1.5rem}
+  .open-btn{background:#fff;color:var(--brown-d);border:none;padding:15px 38px;border-radius:40px;
+    font-family:'Jost';font-size:.92rem;letter-spacing:.08em;cursor:pointer;
+    display:inline-flex;align-items:center;gap:10px;transition:transform .3s,background .3s}
+  .open-btn:hover{transform:translateY(-3px);background:var(--bg)}
+  .open-btn svg{width:18px;height:18px}
+
+  /* ============ MUSIC TOGGLE ============ */
+  #music-toggle{position:fixed;bottom:22px;right:22px;z-index:60;width:50px;height:50px;border-radius:50%;
+    background:var(--brown);color:#fff;border:none;cursor:pointer;display:none;place-items:center;
+    box-shadow:0 8px 24px -6px rgba(107,79,55,.5);transition:transform .3s}
+  #music-toggle.show{display:grid}
+  #music-toggle:hover{transform:scale(1.08)}
+  #music-toggle svg{width:22px;height:22px}
+  #music-toggle.playing svg{animation:spin 4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ============ SECTIONS ============ */
+  .content{position:relative;z-index:2}
+  section{padding:90px 0;position:relative}
+  .ornament{text-align:center;color:var(--accent);font-size:1.4rem;margin-bottom:8px;letter-spacing:.4em}
+  .sec-pre{text-align:center;letter-spacing:.25em;text-transform:uppercase;font-size:.7rem;color:var(--soft);margin-bottom:10px}
+  .sec-title{text-align:center;font-size:clamp(1.8rem,5vw,2.6rem);color:var(--brown-d);margin-bottom:14px}
+
+  /* hero */
+  #hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;background:radial-gradient(ellipse at 50% 30%,rgba(166,124,82,.12),transparent 60%)}
+  #hero .pre{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:var(--soft);margin-bottom:24px}
+  #hero .names{font-family:'Tangerine',cursive;font-size:clamp(4.5rem,18vw,8rem);color:var(--brown-d);line-height:.9}
+  #hero .amp{display:block;font-size:.5em;color:var(--accent);margin:6px 0}
+  #hero .date{margin-top:30px;font-size:1rem;letter-spacing:.12em;color:var(--ink)}
+  #hero .frame{margin:36px auto 0;width:200px;height:260px;border-radius:120px 120px 0 0;overflow:hidden;
+    border:6px solid var(--card);box-shadow:0 20px 50px -18px rgba(107,79,55,.45)}
+  #hero .frame img{width:100%;height:100%;object-fit:cover}
+  .quote{max-width:520px;margin:40px auto 0;text-align:center;font-family:'Cormorant Garamond',serif;
+    font-style:italic;font-size:1.15rem;color:var(--brown);line-height:1.5}
+
+  /* countdown */
+  .countdown{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .cd-box{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px 8px;width:78px;text-align:center;box-shadow:0 6px 18px -10px rgba(107,79,55,.3)}
+  .cd-box b{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--brown-d);display:block;line-height:1}
+  .cd-box small{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+
+  /* couple */
+  .couple{display:grid;gap:40px}
+  .person{text-align:center}
+  .person .ph{width:170px;height:170px;border-radius:50%;object-fit:cover;margin:0 auto 18px;
+    border:5px solid var(--card);box-shadow:0 14px 34px -14px rgba(107,79,55,.5)}
+  .person h3{font-size:1.9rem;color:var(--brown-d);margin-bottom:4px}
+  .person .ig{color:var(--accent);font-size:.85rem;margin-bottom:8px}
+  .person p{color:var(--soft);font-size:.9rem}
+  .heart-divider{text-align:center;color:var(--accent);font-size:1.6rem;margin:6px 0}
+
+  /* story timeline */
+  .timeline{position:relative;padding-left:0;max-width:520px;margin:0 auto}
+  .tl-item{display:flex;gap:20px;padding:16px 0;align-items:flex-start}
+  .tl-year{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--accent);
+    min-width:64px;text-align:right;font-weight:600}
+  .tl-body{border-left:2px solid var(--line);padding-left:20px;flex:1;position:relative}
+  .tl-body::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;
+    border-radius:50%;background:var(--accent)}
+  .tl-body h3{font-size:1.25rem;color:var(--brown-d);margin-bottom:4px}
+  .tl-body p{color:var(--soft);font-size:.9rem}
+
+  /* events */
+  .event-card{background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:34px 28px;text-align:center;margin-bottom:22px;box-shadow:0 10px 30px -18px rgba(107,79,55,.4)}
+  .event-card h3{font-size:1.7rem;color:var(--brown-d);margin-bottom:14px}
+  .event-card .when{font-size:1rem;color:var(--ink);margin-bottom:2px}
+  .event-card .place{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--brown);margin-top:14px}
+  .event-card .addr{color:var(--soft);font-size:.88rem;margin-bottom:18px}
+  .maps-btn{display:inline-flex;align-items:center;gap:8px;background:var(--brown);color:#fff;
+    text-decoration:none;padding:11px 24px;border-radius:30px;font-size:.85rem;letter-spacing:.04em;transition:background .3s}
+  .maps-btn:hover{background:var(--brown-d)}
+  .maps-btn svg{width:16px;height:16px}
+
+  /* gallery */
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .gal div{overflow:hidden;border-radius:12px;aspect-ratio:1;cursor:pointer}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .gal div:hover img{transform:scale(1.12)}
+
+  /* gift */
+  .gift-intro{text-align:center;color:var(--soft);max-width:440px;margin:0 auto 30px;font-size:.95rem}
+  .bank-card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:22px 24px;margin-bottom:16px;box-shadow:0 8px 22px -14px rgba(107,79,55,.35)}
+  .bank-card .bname{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--brown-d)}
+  .bank-card .bnum{font-size:1.25rem;letter-spacing:.08em;color:var(--ink);margin:6px 0}
+  .bank-card .bholder{color:var(--soft);font-size:.85rem;margin-bottom:14px}
+  .copy-btn{background:var(--bg2);border:1px solid var(--line);color:var(--brown-d);
+    padding:9px 20px;border-radius:24px;font-family:'Jost';font-size:.82rem;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;transition:background .3s}
+  .copy-btn:hover{background:var(--line)}
+  .copy-btn.done{background:var(--brown);color:#fff}
+  .gift-addr{text-align:center;color:var(--soft);font-size:.88rem;margin-top:10px}
+
+  /* RSVP + wishes */
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 26px;
+    box-shadow:0 10px 30px -18px rgba(107,79,55,.4)}
+  .form-card label{display:block;font-size:.8rem;letter-spacing:.05em;color:var(--soft);margin-bottom:6px;margin-top:14px}
+  .form-card input,.form-card textarea,.form-card select{width:100%;background:var(--bg);
+    border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-family:'Jost';font-size:.95rem;
+    color:var(--ink)}
+  .form-card input:focus,.form-card textarea:focus,.form-card select:focus{outline:none;border-color:var(--accent)}
+  .form-card textarea{resize:vertical;min-height:90px}
+  .attend-opts{display:flex;gap:10px;margin-top:6px}
+  .attend-opts label{flex:1;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;
+    padding:12px;text-align:center;cursor:pointer;transition:all .25s;color:var(--ink)}
+  .attend-opts input{display:none}
+  .attend-opts input:checked + span{font-weight:500}
+  .attend-opts label:has(input:checked){background:var(--brown);color:#fff;border-color:var(--brown)}
+  .submit-btn{width:100%;margin-top:20px;background:var(--brown);color:#fff;border:none;padding:15px;
+    border-radius:30px;font-family:'Jost';font-size:.95rem;letter-spacing:.05em;cursor:pointer;transition:background .3s}
+  .submit-btn:hover{background:var(--brown-d)}
+  .submit-btn:disabled{opacity:.6;cursor:not-allowed}
+
+  .wishes-list{margin-top:30px;max-height:420px;overflow-y:auto;padding-right:6px}
+  .wish{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;
+    animation:fadeUp .5s both}
+  .wish .wtop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+  .wish .wname{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--brown-d);font-weight:600}
+  .wish .wstatus{font-size:.68rem;padding:2px 10px;border-radius:20px;background:var(--bg2);color:var(--brown)}
+  .wish .wstatus.yes{background:#e3ecd9;color:#5d7344}
+  .wish .wstatus.no{background:#f0e0d8;color:#a8674a}
+  .wish .wmsg{color:var(--ink);font-size:.92rem}
+  .wish .wtime{font-size:.7rem;color:var(--soft);margin-top:6px}
+  .wishes-empty{text-align:center;color:var(--soft);padding:20px;font-size:.9rem}
+
+  /* closing */
+  #closing{text-align:center;background:
+    linear-gradient(rgba(74,60,48,.5),rgba(74,60,48,.6)),
+    url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1000&q=80') center/cover;
+    color:#fff;padding:120px 0}
+  #closing .thanks{font-family:'Tangerine',cursive;font-size:clamp(3.5rem,12vw,5.5rem);line-height:1}
+  #closing p{max-width:420px;margin:16px auto 30px;opacity:.9}
+  #closing .names-c{font-family:'Cormorant Garamond',serif;font-size:1.6rem;letter-spacing:.05em}
+  .share-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--brown-d);
+    text-decoration:none;padding:12px 26px;border-radius:30px;font-size:.88rem;margin-top:24px;transition:transform .3s}
+  .share-btn:hover{transform:translateY(-3px)}
+
+  footer{text-align:center;padding:30px;color:var(--soft);font-size:.78rem;background:var(--bg2)}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(min-width:560px){.couple{grid-template-columns:1fr auto 1fr;align-items:center}
+    .heart-divider{margin:0}}
+</style>
+</head>
+<body class="locked">
+
+<!-- ===================== COVER ===================== -->
+<div id="cover">
+  <div class="cover-inner">
+    <div class="pre">The Wedding Of</div>
+    <div class="names" id="cover-names">Dinda &amp; Raka</div>
+    <div class="date-c" id="cover-date">21 . 11 . 2026</div>
+    <div class="guest-box">
+      <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+      <div class="gname" id="guest-name">Tamu Undangan</div>
+    </div>
+    <button class="open-btn" id="open-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l9 6 9-6M3 8v10a2 2 0 002 2h14a2 2 0 002-2V8M3 8l9-5 9 5"/></svg>
+      Buka Undangan
+    </button>
+  </div>
+</div>
+
+<!-- ===================== MUSIC ===================== -->
+<button id="music-toggle" title="Musik">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+</button>
+<audio id="bg-music" loop></audio>
+
+<!-- ===================== CONTENT ===================== -->
+<div class="content">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="wrap">
+      <div class="pre">Undangan Pernikahan</div>
+      <div class="names"><span id="h-bride">Dinda</span><span class="amp">&amp;</span><span id="h-groom">Raka</span></div>
+      <div class="frame"><img id="hero-photo" src="" alt=""></div>
+      <div class="date" id="h-date">Sabtu, 21 November 2026</div>
+      <div class="quote" id="h-quote"></div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section id="cd-sec" style="background:var(--bg2)">
+    <div class="wrap reveal">
+      <div class="ornament">❦</div>
+      <div class="sec-pre">Menuju Hari Bahagia</div>
+      <h2 class="sec-title">Hitung Mundur</h2>
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><b id="cd-d">0</b><small>Hari</small></div>
+        <div class="cd-box"><b id="cd-h">0</b><small>Jam</small></div>
+        <div class="cd-box"><b id="cd-m">0</b><small>Menit</small></div>
+        <div class="cd-box"><b id="cd-s">0</b><small>Detik</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUPLE -->
+  <section id="couple-sec">
+    <div class="wrap reveal">
+      <div class="ornament">❦</div>
+      <div class="sec-pre">Bismillah</div>
+      <h2 class="sec-title">Mempelai</h2>
+      <div class="couple">
+        <div class="person" id="p-bride"></div>
+        <div class="heart-divider">♥</div>
+        <div class="person" id="p-groom"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story-sec" style="background:var(--bg2)">
+    <div class="wrap reveal">
+      <div class="ornament">❦</div>
+      <div class="sec-pre">Perjalanan Kami</div>
+      <h2 class="sec-title">Kisah Cinta</h2>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="event-sec">
+    <div class="wrap reveal">
+      <div class="ornament">❦</div>
+      <div class="sec-pre">Save The Date</div>
+      <h2 class="sec-title">Acara</h2>
+      <div id="events"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gal-sec" style="background:var(--bg2)">
+    <div class="wrap reveal">
+      <div class="ornament">❦</div>
+      <div class="sec-pre">Momen Bahagia</div>
+      <h2 class="sec-title">Galeri</h2>
+      <div class="gal" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- GIFT -->
+  <section id="gift-sec">
+    <div class="wrap reveal">
+      <div class="ornament">❦</div>
+      <div class="sec-pre">Tanda Kasih</div>
+      <h2 class="sec-title">Amplop Digital</h2>
+      <p class="gift-intro">Doa restu Anda merupakan karunia yang sangat berarti. Bagi yang ingin memberikan tanda kasih, dapat melalui:</p>
+      <div id="banks"></div>
+      <div class="gift-addr" id="gift-addr"></div>
+    </div>
+  </section>
+
+  <!-- RSVP + WISHES -->
+  <section id="rsvp-sec" style="background:var(--bg2)">
+    <div class="wrap reveal">
+      <div class="ornament">❦</div>
+      <div class="sec-pre">Konfirmasi &amp; Ucapan</div>
+      <h2 class="sec-title">Buku Tamu</h2>
+      <div class="form-card">
+        <label>Nama</label>
+        <input type="text" id="f-name" placeholder="Nama Anda">
+        <label>Kehadiran</label>
+        <div class="attend-opts">
+          <label><input type="radio" name="attend" value="hadir" checked><span>✓ Hadir</span></label>
+          <label><input type="radio" name="attend" value="ragu"><span>Mungkin</span></label>
+          <label><input type="radio" name="attend" value="tidak"><span>✕ Tidak</span></label>
+        </div>
+        <label>Ucapan &amp; Doa</label>
+        <textarea id="f-msg" placeholder="Tulis ucapan untuk mempelai..."></textarea>
+        <button class="submit-btn" id="submit-wish">Kirim Ucapan</button>
+      </div>
+      <div class="wishes-list" id="wishes-list"></div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section id="closing">
+    <div class="wrap">
+      <div class="thanks">Terima Kasih</div>
+      <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+      <div class="names-c" id="closing-names">Dinda &amp; Raka</div>
+      <a class="share-btn" id="share-wa">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.5A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.8.9.9-2.8-.2-.3A8 8 0 1112 20z"/></svg>
+        Bagikan via WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    Dibuat dengan ♥ · Undangan Digital<br>© 2026
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
